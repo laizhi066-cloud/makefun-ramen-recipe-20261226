@@ -1,21 +1,28 @@
-# One-line ramen: garlic-chili oil first, lime at the end.
+# Ramen in one line: chili-garlic oil opens, lime closes the bowl.
+# Entry writer for the ramen recipe contest; cap is 200 chars.
 import os
+from pathlib import Path
 
-LINE = "Sizzle sliced garlic in chili oil 45 seconds, pour in 1 litre chicken stock, dissolve 25g miso, cook 120g noodles 180 seconds, add spinach, jammy egg, sesame seeds and a lime squeeze."
-LIMIT = 200
+RECIPE = "Sizzle sliced garlic in chili oil 45 seconds, pour in 1 litre chicken stock, dissolve 25g miso, cook 120g noodles 180 seconds, add spinach, jammy egg, sesame seeds and a lime squeeze."
+CHAR_CAP = 200
+DEST = Path("/output/entry.txt")
+
+
+def check(text: str) -> str:
+    if text != text.strip():
+        raise SystemExit("recipe carries stray padding")
+    if len(text.splitlines()) != 1:
+        raise SystemExit("recipe must stay a single line")
+    if not 1 <= len(text) <= CHAR_CAP:
+        raise SystemExit(f"recipe is {len(text)} chars, cap {CHAR_CAP}")
+    return text
 
 
 def main() -> None:
-    if LINE != LINE.strip():
-        raise ValueError("entry must not carry leading or trailing space")
-    if "\n" in LINE or "\r" in LINE:
-        raise ValueError("entry must stay on a single line")
-    if not 1 <= len(LINE) <= LIMIT:
-        raise ValueError(f"entry length {len(LINE)} outside 1..{LIMIT}")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(f"wrote {len(LINE)} chars to /output/entry.txt")
+    line = check(RECIPE)
+    DEST.parent.mkdir(parents=True, exist_ok=True)
+    DEST.write_text(line + os.linesep, encoding="utf-8")
+    print(f"ramen entry: {len(line)} chars -> {DEST}")
 
 
 if __name__ == "__main__":

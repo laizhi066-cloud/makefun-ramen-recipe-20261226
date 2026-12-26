@@ -17,3 +17,5 @@ python3 main.py
 ```
 
 That writes the line above to `/output/entry.txt` after checking it is a single line within 200 characters.
+
+Why this recipe: every step carries a number you can follow, 45 seconds for the garlic, 180 for the noodles, and the lime squeeze at the end is the one move people remember after eating it.
